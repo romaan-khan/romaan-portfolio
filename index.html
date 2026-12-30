@@ -753,7 +753,7 @@ h2.title.reveal.in{clip-path:none;filter:blur(0);transform:translate3d(var(--px,
         </div>
         <div class="hero-stats fade-up d4">
           <div><b data-count="8">8</b><span>Years Experience</span></div>
-          <div><b data-count="19">19</b><span>Projects Delivered</span></div>
+          <div><b id="projTotalCount" data-count="19">19</b><span>Projects &amp; Packages</span></div>
           <div><b data-count="5">5</b><span>Developers Led</span></div>
           <div><b>FinTech</b><span>Digital Banking</span></div>
         </div>
@@ -798,7 +798,7 @@ h2.title.reveal.in{clip-path:none;filter:blur(0);transform:translate3d(var(--px,
         <div class="reveal">
           <p>My first two years in software were spent building <b>native Android applications in Kotlin and Java</b> — a foundation that still shapes how I think about performance, platform behaviour, and clean architecture today.</p>
           <p>I then specialized in <b>Flutter</b>, delivering enterprise-grade mobile and web applications across product companies in Lucknow, before joining <b>Commercial Bank of Qatar</b> in April 2023. There, I lead Flutter development for corporate and digital banking solutions — designing scalable architectures, reviewing code, managing releases, and optimizing performance for applications where reliability is not optional.</p>
-          <p>Across eight years and nineteen shipped projects, the constant has been the same: <b>cross-platform engineering done properly</b> — thoughtful architecture, disciplined code reviews, and products that hold up under real-world use.</p>
+          <p>Across eight years and <span id="aboutProjCount">nineteen</span> shipped projects and open-source packages, the constant has been the same: <b>cross-platform engineering done properly</b> — thoughtful architecture, disciplined code reviews, and products that hold up under real-world use.</p>
           <a class="btn ghost" href="#experience" style="margin-top:8px"><span>View My Journey →</span></a>
         </div>
       </div>
@@ -833,7 +833,7 @@ h2.title.reveal.in{clip-path:none;filter:blur(0);transform:translate3d(var(--px,
     <div class="wrap">
       <p class="eyebrow reveal">Projects</p>
       <h2 class="title reveal" id="projectsTitle" tabindex="-1">Selected work, <em>2018 — present.</em></h2>
-      <p class="lede reveal">Nineteen applications across digital banking, corporate platforms, and consumer products. Search by name, technology, or organization — or filter by category. Public Live Website and Play Store links are shown where available; confidential banking screenshots and internal systems are not shared.</p>
+      <p class="lede reveal"><span id="ledeProjCount">Nineteen</span> applications and open-source packages across digital banking, corporate platforms, consumer products, and pub.dev. Packages below update automatically from GitHub. Search by name, technology, or organization — or filter by category. Public Live Website and Play Store links are shown where available; confidential banking screenshots and internal systems are not shared.</p>
       <div class="showcase-pin" id="showcasePin">
         <div class="showcase-sticky">
           <div class="showcase-head">
@@ -1126,9 +1126,13 @@ var activeFilter="all", searchQuery="";
 var filtersEl=document.getElementById("filters"), gridEl=document.getElementById("projGrid"),
     countEl=document.getElementById("projCount"), searchEl=document.getElementById("projSearch"),
     clearBtn=document.getElementById("clearSearch"), resetBtn=document.getElementById("resetFilters");
-filtersEl.innerHTML=FILTERS.map(function(f){
- var n=f.id==="all"?PROJECTS.length:PROJECTS.filter(function(p){return p.tags.indexOf(f.id)>-1;}).length;
- return '<button type="button" data-filter="'+f.id+'" class="'+(f.id==="all"?"on":"")+'" aria-pressed="'+(f.id==="all")+'">'+esc(f.label)+'<span class="n">'+n+"</span></button>";}).join("");
+function renderFilters(){
+ filtersEl.innerHTML=FILTERS.map(function(f){
+  var n=f.id==="all"?PROJECTS.length:PROJECTS.filter(function(p){return p.tags.indexOf(f.id)>-1;}).length;
+  var on=f.id===activeFilter;
+  return '<button type="button" data-filter="'+f.id+'" class="'+(on?"on":"")+'" aria-pressed="'+on+'">'+esc(f.label)+'<span class="n">'+n+"</span></button>";}).join("");
+}
+renderFilters();
 
 function matches(p){
  if(activeFilter!=="all"&&p.tags.indexOf(activeFilter)===-1)return false;
@@ -1148,7 +1152,7 @@ function renderProjects(){
      ? "No projects match “"+esc(searchQuery)+"”"+(activeFilter!=="all"?" in "+esc(label):"")+". Try a different name, technology, or organization."
      : "No "+esc(label.toLowerCase())+" are published here yet. New work will appear in this space.";
    gridEl.innerHTML='<div class="empty"><h3>'+(searchQuery?"Nothing found":"Coming soon")+'</h3><p>'+msg+'</p>'+
-     '<button type="button" class="btn ghost" id="emptyReset"><span>View all 19 projects</span></button></div>';
+     '<button type="button" class="btn ghost" id="emptyReset"><span>View all '+PROJECTS.length+' projects</span></button></div>';
    document.getElementById("emptyReset").addEventListener("click",resetProjects);
    return;
  }
@@ -1189,6 +1193,80 @@ clearBtn.addEventListener("click",function(){
 resetBtn.addEventListener("click",resetProjects);
 renderProjects();
 
+
+/* ---------- dynamic open-source packages (GitHub -> portfolio) ----------
+   Future packages appear automatically: publish a public, non-fork repo
+   under github.com/romaan-khan whose name ends in _kit/_form/_guard/_queue
+   (or whose description/topics mention flutter/dart/package) and it is
+   picked up here on next page load. pub.dev link is shown only when the
+   package actually exists on pub.dev. No portfolio edit needed. */
+var FALLBACK_PACKAGES=[
+ {name:"keyboard_safe_form",desc:"Keyboard-safe Flutter forms that keep fields and the submit button visible, reserve error space, and chain focus without layout jumps.",pub:true},
+ {name:"text_scale_guard",desc:"Protect Flutter layouts at 130-200 percent text scaling with adaptive spacing, stacking decisions, and a safe text-scale guard widget.",pub:true},
+ {name:"resumable_upload_kit",desc:"Chunked resumable uploads for Dart and Flutter with pause, resume, retry, progress, and serializable state over any transport.",pub:true},
+ {name:"offline_retry_queue",desc:"Offline-first retry queue for Dart and Flutter with idempotency keys, exponential backoff, persistence hooks, and dead-letter handling.",pub:true},
+ {name:"permission_flow_kit",desc:"A permission flow state machine for Flutter: rationale, request, permanent-denial detection, and open-settings recovery without dead ends.",pub:true},
+ {name:"otp_autofill_kit",desc:"OTP input for Flutter with SMS autofill hints, paste-anywhere extraction, boxed display, resend countdown, and completion callbacks.",pub:false},
+ {name:"secure_clipboard_kit",desc:"Copy sensitive text in Flutter with automatic clipboard clearing after a timeout, only if the clipboard still holds your value.",pub:false},
+ {name:"connectivity_truth_kit",desc:"Tell real internet from captive-portal Wi-Fi in Dart and Flutter with timed probes, caching, and clear connectivity classification.",pub:true},
+ {name:"accessible_layout_kit",desc:"Accessibility audit helpers for Flutter: WCAG contrast ratios, minimum touch targets, and widgets that enforce accessible tap areas.",pub:true},
+ {name:"notification_scheduler_kit",desc:"Reliable local-notification scheduling logic for Dart and Flutter: daily and weekly rules, timezone offsets, DST gaps, and quiet hours.",pub:true}
+];
+var PKG_TONES=["#2A2620","#4A3B28","#33302A","#5C4A30","#6B5B3E","#3E362A","#7A6748","#2F2B24","#54452E","#40392C","#66573C"];
+function pkgProject(name,desc,onPub,period,i){
+ var links=[{label:"GitHub",href:"https://github.com/romaan-khan/"+name}];
+ if(onPub)links.push({label:"pub.dev",href:"https://pub.dev/packages/"+name});
+ return {slug:name.replace(/_/g,"-"),title:name,category:"Open Source Package",
+  org:onPub?"GitHub · pub.dev":"GitHub",period:period||"2026 — Present",
+  role:"Author / Maintainer",tech:["Flutter","Dart","Open Source"],
+  tags:["opensource","flutter"],tone:PKG_TONES[i%PKG_TONES.length],
+  desc:desc||"Open-source Flutter/Dart package by Romaan Ahmad Khan.",
+  links:links,isPackage:true,onPubDev:!!onPub};
+}
+function applyPackages(list){
+ var slugs={}; PROJECTS.forEach(function(p){slugs[p.slug]=true;});
+ list.forEach(function(p){ if(!slugs[p.slug]){PROJECTS.push(p);slugs[p.slug]=true;} });
+ var total=PROJECTS.length;
+ var hc=document.getElementById("projTotalCount");
+ if(hc){hc.setAttribute("data-count",total);hc.textContent=total;}
+ var words={19:"nineteen",20:"twenty",21:"twenty-one",22:"twenty-two",23:"twenty-three",24:"twenty-four",25:"twenty-five",26:"twenty-six",27:"twenty-seven",28:"twenty-eight",29:"twenty-nine",30:"thirty",31:"thirty-one",32:"thirty-two",33:"thirty-three",34:"thirty-four",35:"thirty-five"};
+ var w=words[total]||String(total);
+ var a=document.getElementById("aboutProjCount"); if(a)a.textContent=w;
+ var l=document.getElementById("ledeProjCount"); if(l)l.textContent=w.charAt(0).toUpperCase()+w.slice(1);
+ renderFilters(); renderProjects();
+ if(typeof route==="function"&&typeof homeView!=="undefined"&&homeView)route();
+}
+function isPackageRepo(r){
+ if(!r||r.fork||r.private||r.name==="romaan-portfolio"||r.name==="romaan-khan")return false;
+ if(/(_kit|_form|_guard|_queue)$/.test(r.name))return true;
+ var hay=((r.description||"")+" "+((r.topics||[]).join(" "))).toLowerCase();
+ return /\b(flutter|dart)\b/.test(hay)&&/\b(package|plugin|library|cli|tool)\b/.test(hay);
+}
+(function loadPackages(){
+ /* loading state in the Open Source filter count is implicit; grid already
+    shows the 19 shipped projects while packages load. */
+ fetch("https://api.github.com/users/romaan-khan/repos?per_page=100&sort=updated",{headers:{"Accept":"application/vnd.github+json"}})
+  .then(function(res){ if(!res.ok)throw new Error("GitHub "+res.status); return res.json(); })
+  .then(function(repos){
+   var pkgs=repos.filter(isPackageRepo);
+   if(!pkgs.length)throw new Error("No package repos found");
+   return Promise.all(pkgs.map(function(r,i){
+     return fetch("https://pub.dev/api/packages/"+encodeURIComponent(r.name))
+       .then(function(res){return res.ok;})
+       .catch(function(){return false;})
+       .then(function(onPub){
+         var yr=r.created_at?String(new Date(r.created_at).getFullYear()):"2026";
+         return pkgProject(r.name,r.description,onPub,yr+" — Present",i);
+       });
+   }));
+  })
+  .then(applyPackages)
+  .catch(function(){
+   /* Offline / GitHub rate-limit fallback: current packages, hardcoded. */
+   applyPackages(FALLBACK_PACKAGES.map(function(f,i){return pkgProject(f.name,f.desc,f.pub,"2026 — Present",i);}));
+  });
+})();
+
 /* ---------- project detail (hash route) ---------- */
 var homeView=document.getElementById("home-view"), detail=document.getElementById("detail"),
     detailInner=document.getElementById("detailInner");
@@ -1196,14 +1274,22 @@ var savedScroll=null, inDetail=false;
 function detailHTML(p){
  var isBank=!!p.confidential, isAndroid=p.tags.indexOf("android")>-1&&p.tags.indexOf("flutter")===-1;
  var stack=isAndroid?"native Android with Kotlin and Java":(p.tags.indexOf("web")>-1?"Flutter Web and Dart":"Flutter and Dart");
- var objectives=isBank
+ var objectives=p.isPackage
+   ? "Solve a real, recurring Flutter/Dart problem with a small, focused, reusable package that other developers can drop into production apps."
+   : isBank
    ? "Deliver a secure, reliable "+p.category.toLowerCase()+" experience for Commercial Bank of Qatar's corporate customers, meeting enterprise standards for security, performance, and maintainability."
    : "Deliver a polished, maintainable "+p.category.toLowerCase()+" for "+p.org+", built to production quality and ready for real users.";
- var implementation="Built with "+stack+", integrating backend services over REST APIs"+(isBank?" with OAuth2 / JWT-based authentication and secure on-device storage":"")+". Development followed disciplined code review and release practices.";
- var architecture=isBank
+ var implementation=p.isPackage
+   ? "Built with "+stack+" as a published open-source package, with documentation, an example, and tests in the repository."
+   : "Built with "+stack+", integrating backend services over REST APIs"+(isBank?" with OAuth2 / JWT-based authentication and secure on-device storage":"")+". Development followed disciplined code review and release practices.";
+ var architecture=p.isPackage
+   ? "A small, single-purpose public API with no unnecessary dependencies, designed to be testable and easy to adopt incrementally."
+   : isBank
    ? "Clean Architecture with MVVM presentation patterns, SOLID principles, and Riverpod / BLoC state management — structured so features can evolve safely inside a regulated banking environment."
    : "Clean Architecture with MVVM presentation patterns and modern state management, keeping business logic testable and the codebase easy to extend.";
- var contributions=isBank
+ var contributions=p.isPackage
+   ? ["Designed and authored the package API","Documentation, example app, and tests","Published and maintained on GitHub"+(p.onPubDev?" and pub.dev":"")]
+   : isBank
    ? ["Leading Flutter development and architecture decisions","Code reviews and technical guidance for the team","Release management, performance optimization, and API integration"]
    : ["Application development with "+stack,"API integration and state management","Performance, polish, and production delivery"];
  var links=p.links||[];
@@ -1222,7 +1308,7 @@ function detailHTML(p){
  '<div class="d-meta"><div><span>Category</span><b>'+esc(p.category)+'</b></div><div><span>Organization</span><b>'+esc(p.org)+'</b></div>'+
  '<div><span>My Role</span><b>'+esc(p.role)+'</b></div><div><span>Period</span><b>'+esc(p.period)+'</b></div></div>'+
  '<div class="d-cols"><div>'+
- '<div class="d-sec"><h3>Overview</h3><p>'+esc(p.desc)+' Developed during my time at '+esc(p.org)+' ('+esc(p.period)+') in the role of '+esc(p.role)+'.</p></div>'+
+ '<div class="d-sec"><h3>Overview</h3><p>'+esc(p.desc)+(p.isPackage?' Authored and maintained as open source ('+esc(p.period)+').':' Developed during my time at '+esc(p.org)+' ('+esc(p.period)+') in the role of '+esc(p.role)+'.')+'</p></div>'+
  '<div class="d-sec"><h3>Objectives</h3><p>'+esc(objectives)+'</p></div>'+
  '<div class="d-sec"><h3>Key Contributions</h3><ul>'+contributions.map(function(c){return "<li>"+esc(c)+"</li>";}).join("")+"</ul></div></div><div>"+
  '<div class="d-sec"><h3>Technical Implementation</h3><p>'+esc(implementation)+'</p><div class="tags" style="margin-top:18px">'+p.tech.map(function(t){return "<span>"+esc(t)+"</span>";}).join("")+"</div></div>"+
