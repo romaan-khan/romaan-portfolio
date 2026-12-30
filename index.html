@@ -771,7 +771,7 @@ html[data-theme=dark] #cursorGlow{mix-blend-mode:screen;background:radial-gradie
         <div class="hero-stats fade-up d4">
           <div><b data-count="8">8</b><span>Years Experience</span></div>
           <div><b data-count="19">19</b><span>Projects Delivered</span></div>
-          <div><b data-count="5">5</b><span>Developers Led</span></div>
+          <div><b>Multiple</b><span>Developers Led</span></div>
           <div><b>FinTech</b><span>Digital Banking</span></div>
         </div>
       </div>
@@ -1796,5 +1796,115 @@ document.getElementById("year").textContent=new Date().getFullYear();
   });
  }
 })();
-</script></body>
+</script><style id="compact-ux">
+html{scroll-padding-top:76px}
+section{padding:58px 0!important}
+.wrap{max-width:1120px}
+.title{font-size:clamp(30px,4vw,44px)!important;margin:12px 0 10px!important}
+.lede{font-size:15.5px!important}
+#chapterRail,.hero-progress,.showcase-pin{display:none!important}
+.hero-pin{height:auto!important}
+.hero{position:relative!important;height:auto!important;min-height:0!important;padding:118px 0 46px!important;display:block!important}
+.hero h1{font-size:clamp(40px,6vw,68px)!important}
+.hero-grid{gap:36px!important}
+.film-word{opacity:.5}.film-num{display:none}
+.strip{padding:10px 0!important}
+.about-grid{gap:36px!important}.about-grid p{margin-bottom:12px!important;font-size:15.5px!important}
+.pull{font-size:clamp(21px,2.6vw,27px)!important}
+.timeline{margin-top:28px!important}.job{padding:20px 0!important;gap:28px!important}
+.tab-panel{padding:26px!important;min-height:0!important}
+.proj-tools{margin-top:24px!important;gap:12px!important}
+.grid{margin-top:22px!important;gap:18px!important}
+.thumb{height:118px!important}.thumb .ini{font-size:38px!important}
+.card-body{padding:18px!important}.card h3{font-size:20px!important}.card p{font-size:14px!important}
+.card{border-radius:14px;overflow:hidden;position:relative}
+.card::after{content:"";position:absolute;inset:0;border-radius:14px;padding:1px;background:linear-gradient(135deg,transparent,var(--champagne),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::after{opacity:1}
+.card:hover{transform:translateY(-6px)!important;box-shadow:var(--shadow)}
+.reveal,.from-left,.from-right{transform:translateY(22px)!important;transition:opacity .7s var(--ease),transform .7s var(--ease)!important;transition-delay:var(--rd,0s)!important}
+.reveal.in,.from-left.in,.from-right.in{transform:none!important;opacity:1!important}
+.ach-grid{margin-top:28px!important;gap:20px!important}.ach{padding-top:18px!important}
+.beyond blockquote{font-size:clamp(22px,3vw,32px)!important}
+.contact-grid{gap:36px!important}
+footer{padding:36px 0 28px!important}
+#pkgGrid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:6px 2px 16px;scrollbar-width:none}
+#pkgGrid::-webkit-scrollbar{display:none}
+#pkgGrid .card{flex:0 0 min(340px,86vw);scroll-snap-align:start}
+.pkg-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
+.pkg-arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px;transition:.3s}
+.pkg-arrow:hover{background:var(--bronze);color:var(--on-bronze);transform:scale(1.08)}
+.pkg-dots{display:flex;gap:7px}.pkg-dot{width:8px;height:8px;border-radius:99px;border:0;background:var(--line);cursor:pointer;transition:.35s;padding:0}
+.pkg-dot.on{width:26px;background:var(--bronze)}
+#projToggle{display:block;margin:22px auto 0}
+.role-rot{display:inline-block;color:var(--bronze);font-weight:800;min-width:1ch}
+.role-rot::after{content:"|";margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero h1 em{background:linear-gradient(100deg,var(--bronze),var(--champagne),var(--bronze));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
+@keyframes shimmer{to{background-position:200% 0}}
+.nav a{position:relative}.nav a.active{color:var(--bronze)!important}
+.nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--bronze);transition:width .35s}
+.nav a.active::after,.nav a:hover::after{width:100%}
+.orb{position:absolute;border-radius:50%;filter:blur(50px);background:var(--glow);pointer-events:none;animation:orbFloat 9s ease-in-out infinite alternate}
+@keyframes orbFloat{from{transform:translateY(-14px)}to{transform:translateY(22px)}}
+@media(max-width:760px){section{padding:44px 0!important}.hero{padding:104px 0 36px!important}.job{grid-template-columns:1fr!important;gap:8px!important}.ach-grid{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{transform:none!important;opacity:1!important}}
+</style>
+<script id="compact-ux-js">
+(function(){
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* rotating role */
+var role=document.querySelector(".hero .role");
+if(role&&!reduced){var roles=["Lead Flutter Developer","FinTech & Digital Banking Specialist","Senior Mobile Application Engineer","Open Source Package Author"];var ri=0,ci=roles[0].length,del=false;
+role.innerHTML='<span class="role-rot"></span>';
+var el=role.querySelector(".role-rot");
+(function type(){var w=roles[ri];el.textContent=w.slice(0,ci);
+if(!del&&ci===w.length){del=true;setTimeout(type,1800);return}
+if(del&&ci===0){del=false;ri=(ri+1)%roles.length;setTimeout(type,300);return}
+ci+=del?-1:1;setTimeout(type,del?28:55)})();}
+/* orbs */
+var hero=document.querySelector(".hero");
+if(hero){[["8%","12%",180],["78%","55%",220]].forEach(function(o){var d=document.createElement("div");d.className="orb";d.style.left=o[0];d.style.top=o[1];d.style.width=d.style.height=o[2]+"px";hero.appendChild(d)})}
+/* projects: 6 + toggle */
+var grid=document.getElementById("projGrid"),expanded=false,btn=document.createElement("button");
+btn.id="projToggle";btn.className="btn ghost";btn.type="button";
+if(grid){grid.after(btn);
+function applyLimit(){var cards=[].slice.call(grid.querySelectorAll(".card"));
+var filtering=document.getElementById("resetFilters")&&document.getElementById("resetFilters").classList.contains("show");
+cards.forEach(function(c,i){c.style.display=(expanded||filtering||i<6)?"":"none"});
+btn.style.display=(cards.length>6&&!filtering)?"block":"none";
+btn.innerHTML="<span>"+(expanded?"Show Less ↑":"View All "+cards.length+" Projects ↓")+"</span>"}
+btn.onclick=function(){expanded=!expanded;applyLimit();if(!expanded)document.getElementById("projects").scrollIntoView({behavior:reduced?"auto":"smooth"})};
+new MutationObserver(function(){applyLimit()}).observe(grid,{childList:true});
+document.addEventListener("input",function(){setTimeout(applyLimit,180)});
+document.addEventListener("click",function(e){if(e.target.closest(".filters"))setTimeout(applyLimit,60)});
+applyLimit();}
+/* packages carousel */
+var pkg=document.getElementById("pkgGrid");
+if(pkg){var nav=document.createElement("div");nav.className="pkg-nav";
+nav.innerHTML='<button class="pkg-arrow" aria-label="Previous packages">←</button><div class="pkg-dots"></div><button class="pkg-arrow" aria-label="Next packages">→</button>';
+pkg.after(nav);var dots=nav.querySelector(".pkg-dots"),paused=false;
+function step(){var c=pkg.querySelector(".card");return c?c.offsetWidth+18:340}
+function buildDots(){var n=pkg.querySelectorAll(".card").length;dots.innerHTML="";
+for(var i=0;i<n;i++){(function(i){var d=document.createElement("button");d.className="pkg-dot";d.setAttribute("aria-label","Go to package "+(i+1));
+d.onclick=function(){pkg.scrollTo({left:i*step(),behavior:"smooth"})};dots.appendChild(d)})(i)}syncDots()}
+function syncDots(){var idx=Math.round(pkg.scrollLeft/step());
+[].forEach.call(dots.children,function(d,i){d.classList.toggle("on",i===idx)})}
+nav.children[0].onclick=function(){pkg.scrollBy({left:-step(),behavior:"smooth"})};
+nav.children[2].onclick=function(){pkg.scrollBy({left:step(),behavior:"smooth"})};
+pkg.addEventListener("scroll",function(){requestAnimationFrame(syncDots)},{passive:true});
+pkg.addEventListener("pointerenter",function(){paused=true});
+pkg.addEventListener("pointerleave",function(){paused=false});
+pkg.addEventListener("touchstart",function(){paused=true},{passive:true});
+if(!reduced)setInterval(function(){if(paused||document.hidden)return;
+if(pkg.scrollLeft+pkg.clientWidth>=pkg.scrollWidth-20)pkg.scrollTo({left:0,behavior:"smooth"});
+else pkg.scrollBy({left:step(),behavior:"smooth"})},3800);
+new MutationObserver(buildDots).observe(pkg,{childList:true});buildDots();}
+/* active nav */
+var secs=["about","experience","expertise","projects","packages","achievements","contact"];
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+document.querySelectorAll(".nav a").forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-40% 0px -55% 0px"});
+secs.forEach(function(id){var s=document.getElementById(id);if(s)obs.observe(s)});
+})();
+</script>
+</body>
 </html>
