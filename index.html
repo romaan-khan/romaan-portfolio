@@ -236,6 +236,8 @@ body.menu-open #mobileMenu nav a:nth-child(7){transition-delay:.36s}
 .tags span:hover{border-color:var(--bronze);color:var(--bronze);transform:translateY(-2px)}
 /* projects */
 #projects{background:var(--bg2)}
+#packages{background:var(--bg)}
+#packages .grid{margin-top:34px}
 .proj-tools{margin-top:44px;display:flex;flex-direction:column;gap:18px}
 .search-row{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch}
 .search-box{flex:1 1 320px;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);padding:0 18px;min-height:56px;transition:border-color .25s,box-shadow .25s}
@@ -696,7 +698,7 @@ h2.title.reveal.in{clip-path:none;filter:blur(0);transform:translate3d(var(--px,
     </a>
     <nav class="links" id="navLinks" aria-label="Primary">
       <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a>
-      <a href="#expertise">Expertise</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+      <a href="#expertise">Expertise</a><a href="#projects">Projects</a><a href="#packages">Packages</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" aria-pressed="false">
@@ -718,8 +720,9 @@ h2.title.reveal.in{clip-path:none;filter:blur(0);transform:translate3d(var(--px,
     <a href="#experience">Experience<small>03</small></a>
     <a href="#expertise">Expertise<small>04</small></a>
     <a href="#projects">Projects<small>05</small></a>
-    <a href="#achievements">Achievements<small>06</small></a>
-    <a href="#contact">Contact<small>07</small></a>
+    <a href="#packages">Packages<small>06</small></a>
+    <a href="#achievements">Achievements<small>07</small></a>
+    <a href="#contact">Contact<small>08</small></a>
   </nav>
   <div class="mm-foot">
     <p>Romaan Ahmad Khan · Doha, Qatar</p>
@@ -753,7 +756,7 @@ h2.title.reveal.in{clip-path:none;filter:blur(0);transform:translate3d(var(--px,
         </div>
         <div class="hero-stats fade-up d4">
           <div><b data-count="8">8</b><span>Years Experience</span></div>
-          <div><b id="projTotalCount" data-count="19">19</b><span>Projects &amp; Packages</span></div>
+          <div><b data-count="19">19</b><span>Projects Delivered</span></div>
           <div><b data-count="5">5</b><span>Developers Led</span></div>
           <div><b>FinTech</b><span>Digital Banking</span></div>
         </div>
@@ -798,7 +801,7 @@ h2.title.reveal.in{clip-path:none;filter:blur(0);transform:translate3d(var(--px,
         <div class="reveal">
           <p>My first two years in software were spent building <b>native Android applications in Kotlin and Java</b> — a foundation that still shapes how I think about performance, platform behaviour, and clean architecture today.</p>
           <p>I then specialized in <b>Flutter</b>, delivering enterprise-grade mobile and web applications across product companies in Lucknow, before joining <b>Commercial Bank of Qatar</b> in April 2023. There, I lead Flutter development for corporate and digital banking solutions — designing scalable architectures, reviewing code, managing releases, and optimizing performance for applications where reliability is not optional.</p>
-          <p>Across eight years and <span id="aboutProjCount">nineteen</span> shipped projects and open-source packages, the constant has been the same: <b>cross-platform engineering done properly</b> — thoughtful architecture, disciplined code reviews, and products that hold up under real-world use.</p>
+          <p>Across eight years and nineteen shipped projects, the constant has been the same: <b>cross-platform engineering done properly</b> — thoughtful architecture, disciplined code reviews, and products that hold up under real-world use.</p>
           <a class="btn ghost" href="#experience" style="margin-top:8px"><span>View My Journey →</span></a>
         </div>
       </div>
@@ -833,7 +836,7 @@ h2.title.reveal.in{clip-path:none;filter:blur(0);transform:translate3d(var(--px,
     <div class="wrap">
       <p class="eyebrow reveal">Projects</p>
       <h2 class="title reveal" id="projectsTitle" tabindex="-1">Selected work, <em>2018 — present.</em></h2>
-      <p class="lede reveal"><span id="ledeProjCount">Nineteen</span> applications and open-source packages across digital banking, corporate platforms, consumer products, and pub.dev. Packages below update automatically from GitHub. Search by name, technology, or organization — or filter by category. Public Live Website and Play Store links are shown where available; confidential banking screenshots and internal systems are not shared.</p>
+      <p class="lede reveal">Nineteen applications across digital banking, corporate platforms, and consumer products. Search by name, technology, or organization — or filter by category. Public Live Website and Play Store links are shown where available; confidential banking screenshots and internal systems are not shared.</p>
       <div class="showcase-pin" id="showcasePin">
         <div class="showcase-sticky">
           <div class="showcase-head">
@@ -859,6 +862,19 @@ h2.title.reveal.in{clip-path:none;filter:blur(0);transform:translate3d(var(--px,
         <button class="reset-btn" id="resetFilters" type="button">Reset search &amp; filters ✕</button>
       </div>
       <div class="grid" id="projGrid"></div>
+    </div>
+  </section>
+
+  <!-- OPEN SOURCE PACKAGES (dynamic from GitHub) -->
+  <section id="packages">
+    <div class="wrap">
+      <p class="eyebrow reveal">Open Source</p>
+      <h2 class="title reveal">Flutter packages, <em>published.</em></h2>
+      <p class="lede reveal">Reusable Flutter and Dart packages solving real problems developers face — published on pub.dev with source on GitHub. This section updates automatically: new packages appear here as they are released.</p>
+      <div class="count-row">
+        <p class="count" id="pkgCount" aria-live="polite">Loading packages from GitHub…</p>
+      </div>
+      <div class="grid" id="pkgGrid"></div>
     </div>
   </section>
 
@@ -1021,7 +1037,7 @@ var EXPERTISE = [
 
 var FILTERS = [
  {id:"all",label:"All Projects"},{id:"flutter",label:"Flutter Applications"},{id:"android",label:"Native Android"},
- {id:"fintech",label:"FinTech & Banking"},{id:"web",label:"Web Applications"},{id:"opensource",label:"Open Source"},{id:"personal",label:"Personal Projects"}
+ {id:"fintech",label:"FinTech & Banking"},{id:"web",label:"Web Applications"},{id:"personal",label:"Personal Projects"}
 ];
 
 var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1223,18 +1239,25 @@ function pkgProject(name,desc,onPub,period,i){
   desc:desc||"Open-source Flutter/Dart package by Romaan Ahmad Khan.",
   links:links,isPackage:true,onPubDev:!!onPub};
 }
+var PACKAGES=[];
+function renderPackages(){
+ var grid=document.getElementById("pkgGrid"), count=document.getElementById("pkgCount");
+ if(!grid)return;
+ var onPub=PACKAGES.filter(function(p){return p.onPubDev;}).length;
+ if(count)count.innerHTML="Showing <b>"+PACKAGES.length+"</b> open-source packages"+(onPub?" — "+onPub+" live on pub.dev":"")+" · updates automatically from GitHub";
+ grid.innerHTML=PACKAGES.map(function(p,i){
+  return '<article class="card" style="animation-delay:'+Math.min(i*55,440)+'ms">'+
+  '<div class="thumb" style="background:'+p.tone+'" aria-hidden="true"><span class="cat">'+esc(p.category)+'</span><span class="ini">'+initials(p.title.replace(/_/g," "))+'</span></div>'+
+  '<div class="card-body"><h3>'+esc(p.title)+'</h3><div class="org">'+esc(p.org)+' · '+esc(p.period)+'</div><p>'+esc(p.desc)+'</p>'+
+  '<div class="tech">'+p.tech.map(function(t){return "<span>"+esc(t)+"</span>";}).join("")+'</div>'+
+  '<div class="roleline">Role — <b>'+esc(p.role)+'</b></div>'+
+  '<div class="card-links">'+extLinksHTML(p)+'</div></div></article>';
+ }).join("");
+}
 function applyPackages(list){
- var slugs={}; PROJECTS.forEach(function(p){slugs[p.slug]=true;});
- list.forEach(function(p){ if(!slugs[p.slug]){PROJECTS.push(p);slugs[p.slug]=true;} });
- var total=PROJECTS.length;
- var hc=document.getElementById("projTotalCount");
- if(hc){hc.setAttribute("data-count",total);hc.textContent=total;}
- var words={19:"nineteen",20:"twenty",21:"twenty-one",22:"twenty-two",23:"twenty-three",24:"twenty-four",25:"twenty-five",26:"twenty-six",27:"twenty-seven",28:"twenty-eight",29:"twenty-nine",30:"thirty",31:"thirty-one",32:"thirty-two",33:"thirty-three",34:"thirty-four",35:"thirty-five"};
- var w=words[total]||String(total);
- var a=document.getElementById("aboutProjCount"); if(a)a.textContent=w;
- var l=document.getElementById("ledeProjCount"); if(l)l.textContent=w.charAt(0).toUpperCase()+w.slice(1);
- renderFilters(); renderProjects();
- if(typeof route==="function"&&typeof homeView!=="undefined"&&homeView)route();
+ var seen={}; PACKAGES=[];
+ list.forEach(function(p){ if(!seen[p.slug]){PACKAGES.push(p);seen[p.slug]=true;} });
+ renderPackages();
 }
 function isPackageRepo(r){
  if(!r||r.fork||r.private||r.name==="romaan-portfolio"||r.name==="romaan-khan")return false;
@@ -1243,8 +1266,7 @@ function isPackageRepo(r){
  return /\b(flutter|dart)\b/.test(hay)&&/\b(package|plugin|library|cli|tool)\b/.test(hay);
 }
 (function loadPackages(){
- /* loading state in the Open Source filter count is implicit; grid already
-    shows the 19 shipped projects while packages load. */
+ /* Packages render only in the #packages section; PROJECTS stays at 19. */
  fetch("https://api.github.com/users/romaan-khan/repos?per_page=100&sort=updated",{headers:{"Accept":"application/vnd.github+json"}})
   .then(function(res){ if(!res.ok)throw new Error("GitHub "+res.status); return res.json(); })
   .then(function(repos){
@@ -1382,7 +1404,7 @@ var spy=new IntersectionObserver(function(entries){
    }
  });
 },{rootMargin:"-40% 0px -55% 0px"});
-["home","about","experience","expertise","projects","achievements","contact"].forEach(function(id){
+["home","about","experience","expertise","projects","packages","achievements","contact"].forEach(function(id){
  var el=document.getElementById(id); if(el)spy.observe(el);
 });
 
@@ -1509,7 +1531,7 @@ document.getElementById("year").textContent=new Date().getFullYear();
  }).join("");
 
  /* ----- chapter rail ----- */
- var chapters=[["home","Opening"],["about","About"],["experience","Experience"],["expertise","Expertise"],["projects","Projects"],["achievements","Achievements"],["beyond","Beyond"],["contact","Contact"]];
+ var chapters=[["home","Opening"],["about","About"],["experience","Experience"],["expertise","Expertise"],["projects","Projects"],["packages","Packages"],["achievements","Achievements"],["beyond","Beyond"],["contact","Contact"]];
  var rail=document.getElementById("chapterRail");
  rail.innerHTML=chapters.map(function(c,i){
   return (i?'<span class="rail-line" aria-hidden="true"><i></i></span>':"")+
