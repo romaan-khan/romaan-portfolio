@@ -2151,5 +2151,66 @@ new MutationObserver(function(){animEls().forEach(function(el){el.classList.add(
 update();setTimeout(update,350);setTimeout(update,1200);
 })();
 </script>
+<style id="layout-fix-final">
+/* ===== Final layout audit fixes (visual-tested 390px + 1440px) ===== */
+/* 1. Mobile reveal settled state: media-query offset rules must not override .in */
+html.js-scroll .reveal.in,
+html.js-scroll .reveal.from-left.in,
+html.js-scroll .reveal.from-right.in{opacity:1!important;transform:none!important}
+@media(max-width:760px){
+ html.js-scroll .reveal.in,
+ html.js-scroll .reveal.from-left.in,
+ html.js-scroll .reveal.from-right.in{opacity:1!important;transform:none!important}
+}
+/* 2. Hero shimmer: background-clip:text on <em> mis-paints inline-block word spans (words overlapped). Apply per-word. */
+.hero h1 em{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:var(--bronze);animation:none!important}
+.hero h1 em .w{background:linear-gradient(100deg,var(--bronze),var(--champagne),var(--bronze));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 3. Scroll cue must clear hero stats (was absolute over stat labels) */
+.hero{padding-bottom:118px!important}
+.hero-stats{margin-bottom:8px}
+.scroll-cue{bottom:16px!important}
+@media(max-width:980px){
+ .hero{padding-bottom:104px!important}
+ .hero-stats span{line-height:1.45;display:block}
+}
+@media(max-width:680px){
+ .hero h1{font-size:9.6vw!important}
+ .hero h1 .line{white-space:normal!important}
+ .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+ .hero-stats b{font-size:23px!important;overflow-wrap:break-word}
+ .hero-stats span{font-size:9.5px!important;letter-spacing:.1em!important}
+ .scroll-cue{left:16px!important;font-size:10px!important;letter-spacing:.22em!important}
+}
+/* 4. No horizontal overflow anywhere */
+html,body{overflow-x:hidden!important;overflow-x:clip!important;max-width:100vw}
+section,header,footer,main{max-width:100vw}
+.wrap{max-width:min(1120px,100%)!important;box-sizing:border-box}
+img,svg,video,canvas{max-width:100%}
+h1,h2,h3,p,li,a,span{overflow-wrap:break-word}
+.strip{overflow:hidden!important;max-width:100vw}
+/* 5. Package dots: 44px tall hit area, visual dot unchanged */
+.pkg-dot{min-width:28px!important;min-height:44px!important;height:44px!important}
+.pkg-dot.on{width:40px!important}
+.pkg-dots{gap:2px!important;align-items:center}
+@media(max-width:480px){.pkg-nav{gap:6px!important}.pkg-dot{min-width:24px!important}.pkg-dot.on{width:34px!important}}
+/* 6. Card thumb initials clear of category badge */
+.thumb .ini{margin-top:22px;line-height:1.1}
+/* 7. Contact rows wrap on small screens */
+@media(max-width:680px){
+ .c-links .row,.c-row{flex-wrap:wrap!important;gap:8px!important}
+ .c-links a{overflow-wrap:anywhere}
+ input,textarea,select{font-size:16px!important;max-width:100%;box-sizing:border-box}
+ .filters{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+}
+/* 8. Search box: flex-basis 320px became height in column layout on mobile */
+@media(max-width:760px){
+ .search-row{flex-direction:column!important}
+ .search-box{flex:none!important;width:100%!important;height:56px!important;min-height:56px!important;box-sizing:border-box}
+ .search-box input{min-height:0!important;height:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ html.js-scroll .reveal,html.js-scroll section .wrap{opacity:1!important;transform:none!important;filter:none!important}
+}
+</style>
 </body>
 </html>
