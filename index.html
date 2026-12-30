@@ -680,6 +680,20 @@ h2.title.reveal{clip-path:none;filter:blur(7px);transform:translateY(36px);trans
 h2.title.reveal.in{clip-path:none;filter:blur(0);transform:translate3d(var(--px,0px),var(--py,0px),0)}
 @media (prefers-reduced-motion:reduce){h2.title.reveal{filter:none;transform:none}}
 
+
+/* === interactive left/right choreography === */
+.reveal.from-left{transform:translateX(-56px) translateY(18px)}
+.reveal.from-right{transform:translateX(56px) translateY(18px)}
+.reveal.from-left.in,.reveal.from-right.in{transform:translate3d(var(--px,0px),var(--py,0px),0)}
+.card,.ach,.job{transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s}
+.card:hover,.ach:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(90,70,40,.16)}
+#cursorGlow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(184,138,61,.14),transparent 65%);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s;mix-blend-mode:multiply}
+html[data-theme=dark] #cursorGlow{mix-blend-mode:screen;background:radial-gradient(circle,rgba(212,175,105,.16),transparent 65%)}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.btn{transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{box-shadow:0 12px 30px rgba(90,70,40,.18)}
+@media(max-width:760px){.reveal.from-left{transform:translateX(-28px)}.reveal.from-right{transform:translateX(28px)}#cursorGlow{display:none}}
+@media(prefers-reduced-motion:reduce){.reveal.from-left,.reveal.from-right{transform:none}#cursorGlow{display:none}}
 </style>
 </head>
 <body>
@@ -795,7 +809,7 @@ h2.title.reveal.in{clip-path:none;filter:blur(0);transform:translate3d(var(--px,
             <div><span>Based In</span><b>Doha, Qatar</b></div>
             <div><span>Experience</span><b>8 years — since December 2018</b></div>
             <div><span>Education</span><b>Bachelor of Computer Applications, Integral University, Lucknow (2017)</b></div>
-            <div><span>Leadership</span><b>Guides a team of 5 developers</b></div>
+            <div><span>Leadership</span><b>Guides a team of multiple developers</b></div>
           </div>
         </div>
         <div class="reveal">
@@ -886,7 +900,7 @@ h2.title.reveal.in{clip-path:none;filter:blur(0);transform:translate3d(var(--px,
       <div class="ach-grid">
         <article class="ach reveal"><div class="big">Employee<br>of the Year</div><h3>Synch Soft Technologies · 2020–2021</h3><p>Awarded for outstanding contribution during my tenure building Flutter and Android applications in Lucknow.</p></article>
         <article class="ach reveal"><div class="big"><span data-count="20" data-prefix="+" data-suffix="%">+20%</span></div><h3>User Engagement, Commercial Bank of Qatar</h3><p>A 20% boost in user engagement within my first three months contributing to the bank's digital banking applications.</p></article>
-        <article class="ach reveal"><div class="big">Team of <span data-count="5">5</span></div><h3>Technical Leadership</h3><p>Leading and mentoring five developers — architecture decisions, code reviews, release management, and delivery.</p></article>
+        <article class="ach reveal"><div class="big">Team of<br>Multiple Developers</div><h3>Technical Leadership</h3><p>Leading and mentoring multiple developers — architecture decisions, code reviews, release management, and delivery.</p></article>
       </div>
     </div>
   </section>
@@ -1013,7 +1027,7 @@ PROJECTS.forEach(function(p){ p.links = p.links || []; });
 
 var EXPERIENCE = [
  {when:"Apr 2023 — Present",where:"Doha, Qatar",org:"Commercial Bank of Qatar",pos:"Lead Flutter Developer / Senior Software Engineer",now:true,
-  text:"Leading Flutter development for corporate and digital banking at one of Qatar's major banks — guiding a team of five developers across architecture, delivery, and releases.",
+  text:"Leading Flutter development for corporate and digital banking at one of Qatar's major banks — guiding a team of multiple developers across architecture, delivery, and releases.",
   points:["Development of corporate digital banking applications","Flutter mobile and web application development","Enterprise application architecture and API integration","Code reviews, technical guidance, and mentoring","Deployment, release management, and performance optimization"]},
  {when:"Jun 2022 — Apr 2023",where:"Lucknow, India",org:"Okay Developers",pos:"Flutter Developer",
   text:"Built Flutter applications including Gitem Trivia, Kari Collective, Karighar, and My Local Vendor.",
@@ -1032,7 +1046,7 @@ var EXPERTISE = [
  {t:"State Management",d:"Predictable, testable state across complex enterprise flows — chosen to fit the product, not the trend.",s:["Riverpod","BLoC","Provider","GetX"]},
  {t:"Backend & Integration",d:"Secure integration with banking and product backends, from authenticated APIs to protected on-device storage.",s:["REST APIs","JSON","OAuth2","JWT","Firebase","Secure Storage"]},
  {t:"Development Tools",d:"The daily toolkit behind disciplined delivery, code review, and release management.",s:["Git","Azure DevOps","Android Studio","Xcode","Visual Studio Code"]},
- {t:"Leadership & Delivery",d:"Leading a team of five developers at Commercial Bank of Qatar — architecture decisions, reviews, mentoring, and releases.",s:["Technical Leadership","Code Reviews","Release Management","Performance Optimization","Team Mentoring"]}
+ {t:"Leadership & Delivery",d:"Leading a team of multiple developers at Commercial Bank of Qatar — architecture decisions, reviews, mentoring, and releases.",s:["Technical Leadership","Code Reviews","Release Management","Performance Optimization","Team Mentoring"]}
 ];
 
 var FILTERS = [
@@ -1412,7 +1426,7 @@ var spy=new IntersectionObserver(function(entries){
 var rev=new IntersectionObserver(function(entries){
  entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");rev.unobserve(en.target);}});
 },{threshold:.1,rootMargin:"0px 0px -6% 0px"});
-document.querySelectorAll(".reveal").forEach(function(el){rev.observe(el);});
+window.__revObs=rev;document.querySelectorAll(".reveal").forEach(function(el){rev.observe(el);});
 
 /* ---------- scroll progress + back to top ---------- */
 var progress=document.getElementById("progress"), toTop=document.getElementById("toTop"), ticking=false;
@@ -1750,5 +1764,37 @@ document.getElementById("year").textContent=new Date().getFullYear();
 })();
 
 </script>
-</body>
+<script>
+/* === interactive enhancements: alternating entrances, cursor glow, tilt, magnetic === */
+(function(){
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+ var sel=".card,.ach,.job,.stat,.skill-card,section .reveal";
+ function assign(root){
+   (root||document).querySelectorAll(sel).forEach(function(el,i){
+     if(el.classList.contains("from-left")||el.classList.contains("from-right"))return;
+     el.classList.add(i%2?"from-right":"from-left");
+     if(!el.classList.contains("reveal"))el.classList.add("reveal");
+     el.style.setProperty("--rd",((i%4)*0.08)+"s");
+     if(window.__revObs)window.__revObs.observe(el);
+   });
+ }
+ assign(document);
+ new MutationObserver(function(m){m.forEach(function(x){x.addedNodes.forEach(function(n){if(n.nodeType===1)assign(n.parentNode||document);});});}).observe(document.body,{childList:true,subtree:true});
+ var glow=document.createElement("div");glow.id="cursorGlow";document.body.appendChild(glow);
+ var fine=window.matchMedia("(pointer:fine)").matches;
+ if(fine){
+  document.addEventListener("pointermove",function(e){glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px";glow.style.opacity="1";},{passive:true});
+  document.addEventListener("pointerleave",function(){glow.style.opacity="0";});
+  document.addEventListener("pointerover",function(e){
+    var c=e.target.closest(".card,.ach"); if(!c||c.__tilt)return; c.__tilt=1;c.classList.add("tilt");
+    c.addEventListener("pointermove",function(ev){var r=c.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;c.style.transform="perspective(900px) rotateY("+(x*6)+"deg) rotateX("+(-y*6)+"deg) translateY(-6px)";});
+    c.addEventListener("pointerleave",function(){c.style.transform="";});
+  });
+  document.querySelectorAll(".btn").forEach(function(b){
+    b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.12)+"px,"+((e.clientY-r.top-r.height/2)*.18)+"px)";});
+    b.addEventListener("pointerleave",function(){b.style.transform="";});
+  });
+ }
+})();
+</script></body>
 </html>
